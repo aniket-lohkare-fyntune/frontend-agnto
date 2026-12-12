@@ -1,0 +1,106 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/manrope';
+
+/*
+ * Tenant-themable palette. lib/theme.ts overrides these at runtime, so components must only use the
+ * Tailwind colour names below (bg-brand, text-muted, ...), never raw hex values.
+ */
+:root {
+  --brand: #2f4bd9;
+  --brand-strong: #2339b0;
+  --brand-soft: #e8ecfc;
+  --brand-ink: #ffffff;
+
+  --ink: #1f2430;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --rail: #f3f4f6;
+  --rail-strong: #d1d5db;
+  --canvas: #ffffff;
+
+  --stage-done: #3a7d3a;
+  --stage-done-soft: #e7f2e7;
+  --danger: #dc2626;
+  --danger-soft: #fdecec;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+
+  /*
+   * Chart series (Performance page). Six categorical slots in a fixed order, validated with the dataviz palette
+   * checker against --canvas (adjacent CVD and normal-vision gates pass; slots 3–5 are under 3:1, so every chart
+   * keeps a legend and a table view). Single-series and current-period marks use --brand instead.
+   */
+  --chart-1: #2a78d6;
+  --chart-2: #eb6834;
+  --chart-3: #1baf7a;
+  --chart-4: #eda100;
+  --chart-5: #e87ba4;
+  --chart-6: #008300;
+  /* "Other" and the previous period: neutral, never a series hue. */
+  --chart-other: #9ca3af;
+  --chart-prev: #c4c8cf;
+  --chart-grid: #eef0f3;
+}
+
+@theme inline {
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ink: var(--brand-ink);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-rail: var(--rail);
+  --color-rail-strong: var(--rail-strong);
+  --color-canvas: var(--canvas);
+  --color-stage-done: var(--stage-done);
+  --color-stage-done-soft: var(--stage-done-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-chart-prev: var(--chart-prev);
+  --color-chart-other: var(--chart-other);
+}
+
+@layer base {
+  /* Tailwind v4 leaves buttons on the default arrow; anything clickable shows the pointer. */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  summary {
+    cursor: pointer;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+    /* Phones: a focused field scrolls clear of the sticky action bar and the bottom tab bar (about 8rem together). */
+    scroll-padding-bottom: 9rem;
+  }
+  @media (min-width: 48rem) {
+    html {
+      scroll-padding-bottom: 5rem;
+    }
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

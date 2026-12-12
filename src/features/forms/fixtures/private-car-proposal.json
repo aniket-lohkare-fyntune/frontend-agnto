@@ -1,0 +1,725 @@
+{
+  "lob": "PRIVATE_CAR",
+  "stage": "PROPOSAL",
+  "version": "\"fixture-private-car-1\"",
+  "sections": [
+    {
+      "code": "POLICY",
+      "label": "Policy",
+      "ownerScope": "RECORD",
+      "repeatable": false,
+      "fields": [
+        {
+          "key": "business_type",
+          "label": "Business type",
+          "valueType": "REFERENCE",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": true,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "options": {
+            "source": "BUSINESS_TYPE",
+            "freeTextAllowed": false,
+            "inline": [
+              {
+                "value": "NEW",
+                "label": "New vehicle"
+              },
+              {
+                "value": "RENEWAL",
+                "label": "Renewal"
+              },
+              {
+                "value": "ROLLOVER",
+                "label": "Rollover"
+              }
+            ]
+          }
+        },
+        {
+          "key": "policy_start_date",
+          "label": "Cover starts",
+          "valueType": "DATE",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": true,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "validation": {
+            "minDate": "today-30d",
+            "maxDate": "today+90d"
+          }
+        },
+        {
+          "key": "ncb_slab",
+          "label": "No claim bonus",
+          "valueType": "REFERENCE",
+          "requiredOn": [
+            "SUBMIT"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "options": {
+            "source": "NCB_SLAB",
+            "freeTextAllowed": false
+          },
+          "visibleWhen": {
+            "key": "business_type",
+            "in": [
+              "RENEWAL",
+              "ROLLOVER"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "code": "PROPOSER",
+      "label": "Proposer",
+      "description": "Filled in from the lead; correct anything that changed.",
+      "ownerScope": "RECORD",
+      "repeatable": false,
+      "fields": [
+        {
+          "key": "proposer_name",
+          "label": "Full name",
+          "valueType": "TEXT",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": true,
+          "editable": false,
+          "captureStage": "PROPOSAL",
+          "hint": "From the customer record",
+          "validation": {
+            "maxLength": 150
+          }
+        },
+        {
+          "key": "proposer_mobile",
+          "label": "Mobile",
+          "valueType": "TEXT",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": true,
+          "editable": false,
+          "captureStage": "PROPOSAL",
+          "validation": {
+            "kind": "MOBILE"
+          }
+        },
+        {
+          "key": "proposer_email",
+          "label": "Email",
+          "valueType": "TEXT",
+          "requiredOn": [],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "validation": {
+            "kind": "EMAIL"
+          }
+        },
+        {
+          "key": "proposer_pan",
+          "label": "PAN",
+          "valueType": "TEXT",
+          "requiredOn": [
+            "ISSUE"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "placeholder": "ABCDE1234F",
+          "validation": {
+            "kind": "PAN"
+          }
+        },
+        {
+          "key": "proposer_dob",
+          "label": "Date of birth",
+          "valueType": "DATE",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "validation": {
+            "maxDate": "today-18y"
+          }
+        },
+        {
+          "key": "proposer_pincode",
+          "label": "Pincode",
+          "valueType": "TEXT",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": true,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "validation": {
+            "kind": "PINCODE"
+          }
+        },
+        {
+          "key": "proposer_address",
+          "label": "Address",
+          "valueType": "TEXT",
+          "requiredOn": [
+            "SUBMIT"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "uiConfig": {
+            "widget": "textarea"
+          },
+          "validation": {
+            "maxLength": 300
+          }
+        }
+      ]
+    },
+    {
+      "code": "VEHICLE",
+      "label": "Vehicle",
+      "ownerScope": "INSURED_ITEM",
+      "itemKind": "VEHICLE",
+      "repeatable": false,
+      "fields": [
+        {
+          "key": "registration_number",
+          "label": "Registration number",
+          "valueType": "TEXT",
+          "requiredOn": [],
+          "minimal": true,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "placeholder": "MH01AB1234",
+          "validation": {
+            "kind": "REGISTRATION_NUMBER"
+          }
+        },
+        {
+          "key": "vehicle_make",
+          "label": "Make",
+          "valueType": "REFERENCE",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": true,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "placeholder": "e.g. Maruti Suzuki",
+          "options": {
+            "source": "VEHICLE_MAKE",
+            "freeTextAllowed": true
+          }
+        },
+        {
+          "key": "vehicle_model",
+          "label": "Model",
+          "valueType": "REFERENCE",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": true,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "options": {
+            "source": "VEHICLE_MODEL",
+            "parentKey": "vehicle_make",
+            "freeTextAllowed": true
+          }
+        },
+        {
+          "key": "vehicle_variant",
+          "label": "Variant",
+          "valueType": "REFERENCE",
+          "requiredOn": [
+            "ISSUE"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "options": {
+            "source": "VEHICLE_VARIANT",
+            "parentKey": "vehicle_model",
+            "freeTextAllowed": true
+          }
+        },
+        {
+          "key": "fuel_type",
+          "label": "Fuel",
+          "valueType": "REFERENCE",
+          "requiredOn": [
+            "SUBMIT"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "options": {
+            "source": "FUEL_TYPE",
+            "freeTextAllowed": false,
+            "inline": [
+              {
+                "value": "PETROL",
+                "label": "Petrol"
+              },
+              {
+                "value": "DIESEL",
+                "label": "Diesel"
+              },
+              {
+                "value": "CNG",
+                "label": "CNG"
+              },
+              {
+                "value": "ELECTRIC",
+                "label": "Electric"
+              },
+              {
+                "value": "HYBRID",
+                "label": "Hybrid"
+              }
+            ]
+          }
+        },
+        {
+          "key": "manufacturing_year",
+          "label": "Year of manufacture",
+          "valueType": "INTEGER",
+          "requiredOn": [
+            "SUBMIT"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "validation": {
+            "min": "1990",
+            "max": "2027"
+          }
+        },
+        {
+          "key": "registration_date",
+          "label": "Registration date",
+          "valueType": "DATE",
+          "requiredOn": [],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "validation": {
+            "maxDate": "today"
+          }
+        },
+        {
+          "key": "cubic_capacity",
+          "label": "Engine capacity",
+          "valueType": "INTEGER",
+          "requiredOn": [],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "uiConfig": {
+            "suffix": "cc"
+          }
+        },
+        {
+          "key": "engine_number",
+          "label": "Engine number",
+          "valueType": "TEXT",
+          "requiredOn": [
+            "ISSUE"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "validation": {
+            "maxLength": 30
+          }
+        },
+        {
+          "key": "chassis_number",
+          "label": "Chassis number",
+          "valueType": "TEXT",
+          "requiredOn": [
+            "ISSUE"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "validation": {
+            "maxLength": 30
+          }
+        },
+        {
+          "key": "rto_code",
+          "label": "RTO",
+          "valueType": "REFERENCE",
+          "requiredOn": [
+            "SUBMIT"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "placeholder": "e.g. MH01",
+          "options": {
+            "source": "RTO",
+            "freeTextAllowed": true
+          }
+        },
+        {
+          "key": "is_hypothecated",
+          "label": "On loan (hypothecated)",
+          "valueType": "BOOLEAN",
+          "requiredOn": [],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "hint": "Turn on if a bank or NBFC financed the car"
+        },
+        {
+          "key": "financier",
+          "label": "Financier",
+          "valueType": "REFERENCE",
+          "requiredOn": [
+            "SUBMIT"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "options": {
+            "source": "FINANCIER",
+            "freeTextAllowed": true
+          },
+          "visibleWhen": {
+            "key": "is_hypothecated",
+            "in": [
+              "true"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "code": "PREVIOUS_POLICY",
+      "label": "Previous policy",
+      "description": "Needed for renewals and rollovers.",
+      "ownerScope": "RECORD",
+      "repeatable": false,
+      "visibleWhen": {
+        "key": "business_type",
+        "in": [
+          "RENEWAL",
+          "ROLLOVER"
+        ]
+      },
+      "fields": [
+        {
+          "key": "previous_insurer",
+          "label": "Previous insurer",
+          "valueType": "REFERENCE",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "options": {
+            "source": "INSURER",
+            "freeTextAllowed": false
+          }
+        },
+        {
+          "key": "previous_policy_number",
+          "label": "Policy number",
+          "valueType": "TEXT",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "validation": {
+            "maxLength": 60
+          }
+        },
+        {
+          "key": "previous_policy_end_date",
+          "label": "Expired / expires on",
+          "valueType": "DATE",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL"
+        },
+        {
+          "key": "previous_claim",
+          "label": "Claim made in that policy?",
+          "valueType": "BOOLEAN",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "uiConfig": {
+            "widget": "radio"
+          }
+        }
+      ]
+    },
+    {
+      "code": "NOMINEE",
+      "label": "Nominee",
+      "description": "For the owner-driver personal accident cover.",
+      "ownerScope": "RECORD",
+      "repeatable": false,
+      "fields": [
+        {
+          "key": "nominee_name",
+          "label": "Nominee name",
+          "valueType": "TEXT",
+          "requiredOn": [
+            "SUBMIT"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "validation": {
+            "maxLength": 150
+          }
+        },
+        {
+          "key": "nominee_relation",
+          "label": "Relation",
+          "valueType": "REFERENCE",
+          "requiredOn": [
+            "SUBMIT"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "options": {
+            "source": "INSURED_RELATION",
+            "freeTextAllowed": false,
+            "inline": [
+              {
+                "value": "SPOUSE",
+                "label": "Spouse"
+              },
+              {
+                "value": "SON",
+                "label": "Son"
+              },
+              {
+                "value": "DAUGHTER",
+                "label": "Daughter"
+              },
+              {
+                "value": "FATHER",
+                "label": "Father"
+              },
+              {
+                "value": "MOTHER",
+                "label": "Mother"
+              },
+              {
+                "value": "BROTHER",
+                "label": "Brother"
+              },
+              {
+                "value": "SISTER",
+                "label": "Sister"
+              }
+            ]
+          }
+        },
+        {
+          "key": "nominee_dob",
+          "label": "Nominee date of birth",
+          "valueType": "DATE",
+          "requiredOn": [
+            "SUBMIT"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "validation": {
+            "maxDate": "today"
+          }
+        },
+        {
+          "key": "appointee_name",
+          "label": "Appointee",
+          "valueType": "TEXT",
+          "requiredOn": [],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "hint": "Needed when the nominee is under 18"
+        }
+      ]
+    },
+    {
+      "code": "PREMIUM",
+      "label": "Premium",
+      "ownerScope": "RECORD",
+      "repeatable": false,
+      "fields": [
+        {
+          "key": "idv",
+          "label": "Insured declared value",
+          "valueType": "DECIMAL",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": true,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "uiConfig": {
+            "format": "money"
+          }
+        },
+        {
+          "key": "od_premium",
+          "label": "Own damage premium",
+          "valueType": "DECIMAL",
+          "requiredOn": [
+            "ISSUE"
+          ],
+          "minimal": true,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "uiConfig": {
+            "format": "money"
+          }
+        },
+        {
+          "key": "tp_premium",
+          "label": "Third party premium",
+          "valueType": "DECIMAL",
+          "requiredOn": [
+            "ISSUE"
+          ],
+          "minimal": true,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "uiConfig": {
+            "format": "money"
+          }
+        },
+        {
+          "key": "discount_percent",
+          "label": "Discount",
+          "valueType": "PERCENT",
+          "requiredOn": [],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL"
+        },
+        {
+          "key": "gst_amount",
+          "label": "GST",
+          "valueType": "DECIMAL",
+          "requiredOn": [
+            "ISSUE"
+          ],
+          "minimal": true,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "uiConfig": {
+            "format": "money"
+          }
+        },
+        {
+          "key": "total_premium",
+          "label": "Total premium",
+          "valueType": "DECIMAL",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": true,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "uiConfig": {
+            "format": "money"
+          },
+          "validation": {
+            "min": "1"
+          }
+        }
+      ]
+    },
+    {
+      "code": "DOCUMENTS",
+      "label": "Documents",
+      "ownerScope": "RECORD",
+      "repeatable": false,
+      "fields": [
+        {
+          "key": "rc_copy",
+          "label": "RC copy",
+          "valueType": "FILE",
+          "requiredOn": [
+            "SUBMIT"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "uiConfig": {
+            "accept": "image/*,application/pdf",
+            "capture": true,
+            "multiple": true,
+            "maxBytes": 10485760,
+            "documentType": "RC_COPY"
+          }
+        },
+        {
+          "key": "previous_policy_copy",
+          "label": "Previous policy copy",
+          "valueType": "FILE",
+          "requiredOn": [],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "visibleWhen": {
+            "key": "business_type",
+            "in": [
+              "RENEWAL",
+              "ROLLOVER"
+            ]
+          },
+          "uiConfig": {
+            "accept": "application/pdf,image/*",
+            "maxBytes": 10485760,
+            "documentType": "PREVIOUS_POLICY"
+          }
+        }
+      ]
+    }
+  ]
+}

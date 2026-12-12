@@ -1,0 +1,613 @@
+{
+  "lob": "HEALTH",
+  "stage": "PROPOSAL",
+  "version": "\"fixture-health-1\"",
+  "sections": [
+    {
+      "code": "POLICY",
+      "label": "Policy",
+      "ownerScope": "RECORD",
+      "repeatable": false,
+      "fields": [
+        {
+          "key": "business_type",
+          "label": "Business type",
+          "valueType": "REFERENCE",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": true,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "options": {
+            "source": "BUSINESS_TYPE",
+            "freeTextAllowed": false,
+            "inline": [
+              {
+                "value": "NEW",
+                "label": "New"
+              },
+              {
+                "value": "RENEWAL",
+                "label": "Renewal"
+              },
+              {
+                "value": "PORTABILITY",
+                "label": "Portability"
+              }
+            ]
+          }
+        },
+        {
+          "key": "sum_insured",
+          "label": "Sum insured",
+          "valueType": "DECIMAL",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": true,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "uiConfig": {
+            "format": "money"
+          },
+          "validation": {
+            "min": "100000"
+          }
+        },
+        {
+          "key": "policy_tenure",
+          "label": "Tenure",
+          "valueType": "INTEGER",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": true,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "defaultValue": "1",
+          "uiConfig": {
+            "suffix": "yrs"
+          },
+          "validation": {
+            "min": "1",
+            "max": "3"
+          }
+        },
+        {
+          "key": "policy_start_date",
+          "label": "Cover starts",
+          "valueType": "DATE",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": true,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "validation": {
+            "minDate": "today"
+          }
+        }
+      ]
+    },
+    {
+      "code": "PROPOSER",
+      "label": "Proposer",
+      "description": "Filled in from the lead; correct anything that changed.",
+      "ownerScope": "RECORD",
+      "repeatable": false,
+      "fields": [
+        {
+          "key": "proposer_name",
+          "label": "Full name",
+          "valueType": "TEXT",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": true,
+          "editable": false,
+          "captureStage": "PROPOSAL",
+          "hint": "From the customer record",
+          "validation": {
+            "maxLength": 150
+          }
+        },
+        {
+          "key": "proposer_mobile",
+          "label": "Mobile",
+          "valueType": "TEXT",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": true,
+          "editable": false,
+          "captureStage": "PROPOSAL",
+          "validation": {
+            "kind": "MOBILE"
+          }
+        },
+        {
+          "key": "proposer_email",
+          "label": "Email",
+          "valueType": "TEXT",
+          "requiredOn": [],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "validation": {
+            "kind": "EMAIL"
+          }
+        },
+        {
+          "key": "proposer_pan",
+          "label": "PAN",
+          "valueType": "TEXT",
+          "requiredOn": [
+            "ISSUE"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "placeholder": "ABCDE1234F",
+          "validation": {
+            "kind": "PAN"
+          }
+        },
+        {
+          "key": "proposer_dob",
+          "label": "Date of birth",
+          "valueType": "DATE",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "validation": {
+            "maxDate": "today-18y"
+          }
+        },
+        {
+          "key": "proposer_pincode",
+          "label": "Pincode",
+          "valueType": "TEXT",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": true,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "validation": {
+            "kind": "PINCODE"
+          }
+        },
+        {
+          "key": "proposer_address",
+          "label": "Address",
+          "valueType": "TEXT",
+          "requiredOn": [
+            "SUBMIT"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "uiConfig": {
+            "widget": "textarea"
+          },
+          "validation": {
+            "maxLength": 300
+          }
+        }
+      ]
+    },
+    {
+      "code": "INSURED_MEMBER",
+      "label": "Insured members",
+      "description": "Everyone this policy covers.",
+      "ownerScope": "INSURED_ITEM",
+      "itemKind": "PERSON",
+      "repeatable": true,
+      "minItems": 1,
+      "maxItems": 6,
+      "itemLabel": "member",
+      "itemTitleKeys": [
+        "member_name",
+        "relation"
+      ],
+      "fields": [
+        {
+          "key": "member_name",
+          "label": "Full name",
+          "valueType": "TEXT",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": true,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "validation": {
+            "maxLength": 150
+          }
+        },
+        {
+          "key": "relation",
+          "label": "Relation to proposer",
+          "valueType": "REFERENCE",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": true,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "options": {
+            "source": "INSURED_RELATION",
+            "freeTextAllowed": false,
+            "inline": [
+              {
+                "value": "SELF",
+                "label": "Self",
+                "group": "You and your partner"
+              },
+              {
+                "value": "SPOUSE",
+                "label": "Spouse",
+                "group": "You and your partner"
+              },
+              {
+                "value": "SON",
+                "label": "Son",
+                "group": "Children"
+              },
+              {
+                "value": "DAUGHTER",
+                "label": "Daughter",
+                "group": "Children"
+              },
+              {
+                "value": "FATHER",
+                "label": "Father",
+                "group": "Parents"
+              },
+              {
+                "value": "MOTHER",
+                "label": "Mother",
+                "group": "Parents"
+              },
+              {
+                "value": "FATHER_IN_LAW",
+                "label": "Father-in-law",
+                "group": "Parents"
+              },
+              {
+                "value": "MOTHER_IN_LAW",
+                "label": "Mother-in-law",
+                "group": "Parents"
+              }
+            ]
+          }
+        },
+        {
+          "key": "member_dob",
+          "label": "Date of birth",
+          "valueType": "DATE",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": true,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "validation": {
+            "maxDate": "today"
+          }
+        },
+        {
+          "key": "gender",
+          "label": "Gender",
+          "valueType": "REFERENCE",
+          "requiredOn": [
+            "SUBMIT"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "options": {
+            "source": "GENDER",
+            "freeTextAllowed": false,
+            "inline": [
+              {
+                "value": "MALE",
+                "label": "Male"
+              },
+              {
+                "value": "FEMALE",
+                "label": "Female"
+              },
+              {
+                "value": "OTHER",
+                "label": "Other"
+              }
+            ]
+          }
+        },
+        {
+          "key": "height_cm",
+          "label": "Height",
+          "valueType": "INTEGER",
+          "requiredOn": [
+            "SUBMIT"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "uiConfig": {
+            "suffix": "cm"
+          },
+          "validation": {
+            "min": "30",
+            "max": "250"
+          }
+        },
+        {
+          "key": "weight_kg",
+          "label": "Weight",
+          "valueType": "INTEGER",
+          "requiredOn": [
+            "SUBMIT"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "uiConfig": {
+            "suffix": "kg"
+          },
+          "validation": {
+            "min": "1",
+            "max": "300"
+          }
+        },
+        {
+          "key": "occupation",
+          "label": "Occupation",
+          "valueType": "REFERENCE",
+          "requiredOn": [],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "options": {
+            "source": "OCCUPATION",
+            "freeTextAllowed": false
+          }
+        },
+        {
+          "key": "has_ped",
+          "label": "Any pre-existing disease?",
+          "valueType": "BOOLEAN",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "uiConfig": {
+            "widget": "radio"
+          }
+        },
+        {
+          "key": "ped_details",
+          "label": "Condition and since when",
+          "valueType": "TEXT",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "uiConfig": {
+            "widget": "textarea"
+          },
+          "visibleWhen": {
+            "key": "has_ped",
+            "in": [
+              "true"
+            ]
+          },
+          "validation": {
+            "maxLength": 500
+          }
+        }
+      ]
+    },
+    {
+      "code": "NOMINEE",
+      "label": "Nominee",
+      "ownerScope": "RECORD",
+      "repeatable": false,
+      "fields": [
+        {
+          "key": "nominee_name",
+          "label": "Nominee name",
+          "valueType": "TEXT",
+          "requiredOn": [
+            "SUBMIT"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL"
+        },
+        {
+          "key": "nominee_relation",
+          "label": "Relation",
+          "valueType": "REFERENCE",
+          "requiredOn": [
+            "SUBMIT"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "options": {
+            "source": "INSURED_RELATION",
+            "freeTextAllowed": false,
+            "inline": [
+              {
+                "value": "SPOUSE",
+                "label": "Spouse",
+                "group": "You and your partner"
+              },
+              {
+                "value": "SON",
+                "label": "Son",
+                "group": "Children"
+              },
+              {
+                "value": "DAUGHTER",
+                "label": "Daughter",
+                "group": "Children"
+              },
+              {
+                "value": "FATHER",
+                "label": "Father",
+                "group": "Parents"
+              },
+              {
+                "value": "MOTHER",
+                "label": "Mother",
+                "group": "Parents"
+              },
+              {
+                "value": "FATHER_IN_LAW",
+                "label": "Father-in-law",
+                "group": "Parents"
+              },
+              {
+                "value": "MOTHER_IN_LAW",
+                "label": "Mother-in-law",
+                "group": "Parents"
+              }
+            ]
+          }
+        },
+        {
+          "key": "nominee_dob",
+          "label": "Nominee date of birth",
+          "valueType": "DATE",
+          "requiredOn": [
+            "SUBMIT"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "validation": {
+            "maxDate": "today"
+          }
+        }
+      ]
+    },
+    {
+      "code": "PREMIUM",
+      "label": "Premium",
+      "ownerScope": "RECORD",
+      "repeatable": false,
+      "fields": [
+        {
+          "key": "base_premium",
+          "label": "Base premium",
+          "valueType": "DECIMAL",
+          "requiredOn": [
+            "ISSUE"
+          ],
+          "minimal": true,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "uiConfig": {
+            "format": "money"
+          }
+        },
+        {
+          "key": "gst_amount",
+          "label": "GST",
+          "valueType": "DECIMAL",
+          "requiredOn": [
+            "ISSUE"
+          ],
+          "minimal": true,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "uiConfig": {
+            "format": "money"
+          }
+        },
+        {
+          "key": "total_premium",
+          "label": "Total premium",
+          "valueType": "DECIMAL",
+          "requiredOn": [
+            "SUBMIT",
+            "ISSUE"
+          ],
+          "minimal": true,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "uiConfig": {
+            "format": "money"
+          },
+          "validation": {
+            "min": "1"
+          }
+        }
+      ]
+    },
+    {
+      "code": "DOCUMENTS",
+      "label": "Documents",
+      "ownerScope": "RECORD",
+      "repeatable": false,
+      "fields": [
+        {
+          "key": "id_proof",
+          "label": "Proposer ID proof",
+          "valueType": "FILE",
+          "requiredOn": [
+            "SUBMIT"
+          ],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "uiConfig": {
+            "accept": "image/*,application/pdf",
+            "capture": true,
+            "maxBytes": 5242880,
+            "documentType": "ID_PROOF"
+          }
+        },
+        {
+          "key": "medical_reports",
+          "label": "Medical reports",
+          "valueType": "FILE",
+          "requiredOn": [],
+          "minimal": false,
+          "editable": true,
+          "captureStage": "PROPOSAL",
+          "uiConfig": {
+            "accept": "application/pdf,image/*",
+            "multiple": true,
+            "maxBytes": 10485760,
+            "documentType": "MEDICAL_REPORT"
+          }
+        }
+      ]
+    }
+  ]
+}
